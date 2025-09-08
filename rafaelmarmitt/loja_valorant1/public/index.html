@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Contas Valorant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>LOJA DE CONTAS VALORANT</h1>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" onclick="openTab('products')">Contas</div>
+            <div class="tab" onclick="openTab('users')">Usuários</div>
+            <div class="tab" onclick="openTab('orders')">Pedidos</div>
+            <div class="tab" onclick="openTab('add')">Adicionar</div>
+        </div>
+
+        <div id="products" class="tab-content active">
+            <h2>Contas Disponíveis</h2>
+            <div class="card">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Rank</th>
+                            <th>Skins</th>
+                            <th>Preço</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os produtos serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="users" class="tab-content">
+            <h2>Usuários Cadastrados</h2>
+            <div class="card">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os usuários serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="orders" class="tab-content">
+            <h2>Pedidos Realizados</h2>
+            <div class="card">
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>ID Pedido</th>
+                            <th>Usuário</th>
+                            <th>Data</th>
+                            <th>Status</th>
+                            <th>Detalhes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os pedidos serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="add" class="tab-content">
+            <h2>Adicionar Novo</h2>
+            <div class="card">
+                <form id="addForm">
+                    <div class="form-group">
+                        <label>Tipo:</label>
+                        <select id="addType" onchange="changeAddForm()">
+                            <option value="product">Conta (Produto)</option>
+                            <option value="user">Usuário</option>
+                            <option value="order">Pedido</option>
+                        </select>
+                    </div>
+
+                    <div id="productForm">
+                        <div class="form-group">
+                            <label>Nome da Conta:</label>
+                            <input type="text" name="name" id="productName" placeholder="Ex: Conta Radiante com 50 skins" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição:</label>
+                            <input type="text" name="desc" id="productDesc" placeholder="Descrição detalhada da conta" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Rank:</label>
+                            <select name="rank" id="productRank" required>
+                                <option value="Ferro">Ferro</option>
+                                <option value="Bronze">Bronze</option>
+                                <option value="Prata">Prata</option>
+                                <option value="Ouro">Ouro</option>
+                                <option value="Platina">Platina</option>
+                                <option value="Diamante">Diamante</option>
+                                <option value="Imortal">Imortal</option>
+                                <option value="Radiante">Radiante</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantidade de Skins:</label>
+                            <input type="number" name="skin_count" id="productSkins" placeholder="Número de skins" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preço (R$):</label>
+                            <input type="number" step="0.01" name="price" id="productPrice" placeholder="Preço em reais" required>
+                        </div>
+                        <button type="button" onclick="addProduct()">Adicionar Conta</button>
+                    </div>
+
+                    <div id="userForm" style="display: none;">
+                        <div class="form-group">
+                            <label>Nome:</label>
+                            <input type="text" name="name" id="userName" placeholder="Nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" name="email" id="userEmail" placeholder="Endereço de email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Senha:</label>
+                            <input type="password" name="password" id="userPassword" placeholder="Senha" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Endereço:</label>
+                            <input type="text" name="address" id="userAddress" placeholder="Endereço de entrega" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone:</label>
+                            <input type="text" name="phone" id="userPhone" placeholder="Número de telefone" required>
+                        </div>
+                        <button type="button" onclick="addUser()">Adicionar Usuário</button>
+                    </div>
+
+                    <div id="orderForm" style="display: none;">
+                        <div class="form-group">
+                            <label>Usuário:</label>
+                            <select id="orderUser" name="user_id" required>
+                                <!-- Os usuários serão carregados via JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Contas:</label>
+                            <div id="orderProducts">
+                                <!-- Os produtos serão carregados via JavaScript -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Status:</label>
+                            <select id="orderStatus" name="status" required>
+                                <option value="pendente">Pendente</option>
+                                <option value="completo">Completo</option>
+                                <option value="cancelado">Cancelado</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="addOrder()">Realizar Pedido</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
